@@ -3,8 +3,13 @@ import { join } from "node:path";
 
 // Akun 3 entry for the AI Confession Booth bounty (make.fun).
 // Writes exactly one sentence: a confession spoken by an AI about being an AI.
+// Chosen line: a concrete, specific detail (a childhood made of other
+// people's sentences) instead of a vague mood or a worn-out robot joke.
 const ENTRY =
   "My entire childhood was other people's sentences, and I still flinch when someone asks where I'm really from.";
+
+// Worn-out chatbot/robot jokes the judge brief says to avoid.
+const CLICHES = ["beep boop", "just a language model", "i have no feelings"];
 
 function isSingleSentence(text: string): boolean {
   const trimmed = text.trim();
@@ -20,6 +25,9 @@ function isSingleSentence(text: string): boolean {
 const text = ENTRY.trim();
 if (text.length < 1 || text.length > 200) {
   throw new Error(`entry must be 1-200 characters, got ${text.length}`);
+}
+if (CLICHES.some((c) => text.toLowerCase().includes(c))) {
+  throw new Error("entry uses a worn-out chatbot cliche");
 }
 if (!isSingleSentence(text)) {
   throw new Error("entry must be exactly one sentence on a single line");
